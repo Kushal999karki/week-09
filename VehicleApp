@@ -1,0 +1,72 @@
+package p1;
+public class VehicleApp
+{
+    public static void main(String [] args)
+    {
+        bike b1 = new bike(001,"Pulsar",323000,155);
+        car c1 = new car(001,"Santro",2396000,4,"petrol");
+        
+        System.out.println("Car:");
+        c1.displayVehicleInfo();
+        System.out.println("TAX :" + c1.Tax());
+        System.out.println("FINAL PRICE: " + c1.calculateFinalPrice());
+        
+        System.out.println("Bike:");
+        b1.displayVehicleInfo();
+        System.out.println("TAX :" + b1.Tax());
+        System.out.println("FINAL PRICE: " + b1.calculateFinalPrice());
+    }
+}
+public class car extends Vehicle
+{
+    int numberOfDoors;
+    String fueltype;
+    car(int vehicleId, String brand, double BasePrice, int numberOfDoors, String fueltype)
+    {
+        super(vehicleId,brand,BasePrice);
+        this.numberOfDoors = numberOfDoors;
+        this.fueltype = fueltype;
+    }
+    public double calculateFinalPrice() {
+        double tax = Tax();
+        double luxuryCharge = BasePrice * 0.05;
+        return BasePrice + tax + luxuryCharge;
+    }
+
+}
+public class bike extends Vehicle
+{
+    int engineCapacity;
+    bike(int vehicleId, String brand, double BasePrice, int engineCapacity)
+    {
+        super(vehicleId,brand,BasePrice);
+        this.engineCapacity = engineCapacity;
+    }
+    double calculateFinalPrice()
+    {
+        double tax = Tax();
+        return BasePrice + tax;
+    }
+}
+public class Vehicle
+{
+    int vehicleId;
+    String brand;
+    double BasePrice;
+    Vehicle(int vehicleId, String brand, double BasePrice)
+    {
+        this.vehicleId = vehicleId;
+        this.brand = brand;
+        this.BasePrice = BasePrice;
+    }
+    void displayVehicleInfo()
+    {
+        System.out.println("VEHICLE ID :" + this.vehicleId);
+        System.out.println("BRAND :" + this.brand);
+        System.out.println("BASEPRICE :" + this.BasePrice);
+    }
+    double Tax()
+    {
+        return (0.10 * this.BasePrice);
+    }
+}
