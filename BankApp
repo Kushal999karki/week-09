@@ -1,0 +1,73 @@
+package p1;
+public class BankApp {
+    public static void main(String[] args) {
+        savingaccount s1 = new savingaccount(0023, "Kushal", 1000, 5.0);
+        s1.deposit(500);
+        System.out.println("Savings Balance: " + s1.getBalance());
+        System.out.println("Interest Earned: " + s1.calculateInterest());
+        currentaccount c1 = new currentaccount(79, "Kushal", 1000, 300);
+        c1.deposit(200);
+        System.out.println("Current Balance: " + c1.getBalance());
+        System.out.println("Current Balance after withdrawal: " + c1.getBalance());
+        c1.withdraw(500); 
+        System.out.println("Current Balance after failed withdrawal: " + c1.getBalance());
+    }
+}
+public class BankAccount
+{
+    int accnumber;
+    String accHolderName;
+    double balance;
+    BankAccount( int accnumber, String accHolderName, double balance)
+    {
+        this.accnumber = accnumber;
+        this.accHolderName = accHolderName;
+        this.balance = balance;
+    }
+    void deposit (double amount)
+    {
+        if (amount > 0)
+        {
+            balance = balance + amount;
+        }
+    }
+
+    public double getBalance() 
+    {
+        return balance;
+    }
+
+    }
+public class savingaccount extends BankAccount
+{
+    double interestrate;
+    savingaccount( int accnumber, String accHolderName, double balance, double interestrate)
+    {
+        super(accnumber, accHolderName, balance);
+        this.interestrate = interestrate;
+    }
+    double calculateInterest()
+    {
+        double interest = super.getBalance() * interestrate / 100;
+        return (interest);
+    }
+}
+public class currentaccount extends BankAccount
+{
+    double overdraftlimit;
+    currentaccount( int accnumber, String accHolderName, double balance, double overdraftlimit)
+    {
+        super( accnumber,accHolderName,balance);
+        this.overdraftlimit = overdraftlimit;
+    }
+    boolean withdraw(double amount) {
+
+        if (amount <= balance + overdraftlimit) {
+            balance = balance - amount;  
+            return true;        
+        } else {
+            return false;       
+        }
+    }
+
+}
